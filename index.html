@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sunshine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family: 'Poppins', sans-serif;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+    background:black;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:20px;
+    text-shadow:0 0 10px #fff,
+                0 0 20px #ff1a1a,
+                0 0 40px #ff0000,
+                0 0 80px #ff0000;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #fff,0 0 20px #ff1a1a; }
+    to{ text-shadow:0 0 20px #fff,0 0 40px #ff0000; }
+}
+
+.hidden{
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.6s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff1a1a;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#finalBtn{
+    margin-top:30px;
+}
+
+p{
+    max-width:600px;
+    font-size:18px;
+    line-height:1.6;
+}
+
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:0.8;}
+    100%{transform:translateY(-110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sofia ❤️</h1>
+
+<button id="startBtn">Tap me, mahal ko ❤️</button>
+
+<p id="para1" class="hidden">
+Bangaram… every second without you feels longer than it should.
+</p>
+
+<p id="para2" class="hidden">
+I miss you every second, every moment, every heartbeat.
+I carry you in every thought, like my heart refuses to exist without you.
+</p>
+
+<p id="para3" class="hidden">
+You are my sunshine, my peace, my chaos, my mahal ko.
+No matter the distance, my heart keeps choosing you — again and again.
+</p>
+
+<button id="finalBtn" class="hidden">Will you be mine forever? 💍</button>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const para1 = document.getElementById("para1");
+const para2 = document.getElementById("para2");
+const para3 = document.getElementById("para3");
+const finalBtn = document.getElementById("finalBtn");
+
+startBtn.addEventListener("click", () => {
+    startBtn.style.display="none";
+    setTimeout(()=>para1.classList.add("show"),300);
+    setTimeout(()=>para2.classList.add("show"),1000);
+    setTimeout(()=>para3.classList.add("show"),1800);
+    setTimeout(()=>finalBtn.classList.add("show"),2600);
+});
+
+let moves = 0;
+
+finalBtn.addEventListener("click", () => {
+
+    if(moves < 3){
+
+        const maxX = window.innerWidth - finalBtn.offsetWidth;
+        const maxY = window.innerHeight - finalBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        finalBtn.style.position = "fixed";
+        finalBtn.style.left = x + "px";
+        finalBtn.style.top = y + "px";
+
+        moves++;
+
+    }else{
+
+        finalBtn.style.position = "static";
+        finalBtn.innerHTML = "haha bbg… I am forever urs ❤️❤️❤️";
+    }
+
+});
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,800);
+</script>
+
+</body>
+</html>
